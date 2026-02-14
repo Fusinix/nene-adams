@@ -1,42 +1,15 @@
-[00:00:01.071] Server  LOG     ✓ Ready in 663ms
-[00:00:02.683] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
-
-- A server/client branch `if (typeof window !== 'undefined')`.
-- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
-- Date formatting in a user's locale which doesn't match the server.
-- External changing data without sending a snapshot of it along with the HTML.
-- Invalid HTML tag nesting.
-
-It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
-
-%s%s https://react.dev/link/hydration-mismatch 
-
-  ...
-    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
-      <AppDevOverlayErrorBoundary globalError={[...]}>
-        <ReplaySsrOnlyErrors>
-        <DevRootHTTPAccessFallbackBoundary>
-          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
-            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
-              <RedirectBoundary>
-                <RedirectErrorBoundary router={{...}}>
-                  <Head>
-                  <__next_root_layout_boundary__>
-                    <SegmentViewNode type="layout" pagePath="layout.tsx">
-                      <SegmentTrieNode>
-                      <link>
-                      <script>
-                      <RootLayout>
-                        <html lang="en" className="scroll-smooth">
-                          <head>
-                          <body
-                            className="min-h-screen antialiased bg-white text-neutral-900"
--                           cz-shortcut-listen="true"
-                          >
-                  ...
-
-[00:00:02.683] Browser WARN    Image with src "/images/nene.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
-[00:00:02.683] Browser WARN    Image with src "/images/community-work.jpeg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
-[00:00:02.683] Browser WARN    Image with src "/images/community-work-2.jpeg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
-[00:00:52.432] Server  LOG     ✓ Compiled in 303ms
-[00:01:22.505] Server  LOG     ✓ Compiled in 24ms
+[00:00:01.311] Server  LOG     ✓ Ready in 1132ms
+[00:00:24.290] Browser WARN    Image with src "/images/nene.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:24.923] Browser WARN    Image with src "/images/nene.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[00:00:28.205] Browser WARN    Image with src "/images/community-work-2.jpeg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:00:28.205] Browser WARN    Image with src "/images/community-work.jpeg" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes
+[00:01:13.919] Server  LOG     ✓ Compiled in 2.4s
+[00:02:32.172] Server  LOG     ✓ Compiled in 42ms
+[00:04:46.335] Server  LOG     ✓ Compiled in 40ms
+[00:09:06.711] Server  LOG     ✓ Compiled in 140ms
+[00:09:32.731] Server  LOG     ✓ Compiled in 22ms
+[00:56:06.195] Server  LOG     ✓ Compiled in 46ms
+[00:56:16.624] Server  LOG     ✓ Compiled in 26ms
+[00:56:54.549] Server  LOG     ✓ Compiled in 29ms
+[01:42:09.971] Server  LOG     ✓ Compiled in 29ms

@@ -10,52 +10,225 @@ import { useEffect, useRef, useState } from "react";
    ───────────────────────────────────────────── */
 const NAV_LINKS = [
 	{ label: "About", href: "#about" },
-	{ label: "Policies", href: "#policies" },
+	{ label: "Party Roles", href: "#party-roles" },
+	{ label: "Agenda", href: "#agenda" },
+	{ label: "Think Tank", href: "#think-tank" },
+	{ label: "Youth", href: "#youth" },
 	{ label: "Track Record", href: "#track-record" },
-	{ label: "Why Me", href: "#why-me" },
-	{ label: "Gallery", href: "#gallery" },
 	{ label: "Contact", href: "#contact" },
 ];
 
 /* ─────────────────────────────────────────────
-   POLICIES DATA
+   TRANSFORMATIONAL AGENDA DATA
    ───────────────────────────────────────────── */
-const POLICIES = [
+const AGENDA_ITEMS = [
 	{
 		number: "01",
-		title: "Financial Transparency & Accountability",
+		title: "Restructure ProForum as NDC's Intellectual Resource",
 		description:
-			"Establish robust financial reporting systems to ensure every cedi is accounted for. Introduce quarterly audits and open-book practices for all association finances.",
+			"Transform ProForum to be the go-to intellectual resource base for the NDC, driving evidence-based policy and strategic direction.",
 	},
 	{
 		number: "02",
-		title: "Capacity Building & Member Empowerment",
+		title: "Create Value Through Speaking & Debates",
 		description:
-			"Launch training programmes in financial literacy, leadership, and professional development to uplift every member and strengthen the association from within.",
+			"Create value for members through speaking engagements and intellectual debates that elevate professional discourse and public policy.",
 	},
 	{
 		number: "03",
-		title: "Strategic Investment & Growth",
+		title: "Mobilise Financial Resources",
 		description:
-			"Leverage global networks of venture capitalists to attract investment into association-backed projects, creating real economic value for members.",
+			"Mobilise financial resources to support the Forum's activities and sponsor qualified members to pursue professional and academic growth.",
 	},
 	{
 		number: "04",
-		title: "Policy Advocacy & Institutional Reform",
+		title: "Influence Party Policies",
 		description:
-			"Champion evidence-based policy reforms that protect members' interests and ensure the association's voice is heard at the highest levels of governance.",
+			"Influence party policies by issuing policy briefs and academic papers grounded in research, data, and professional expertise.",
 	},
 	{
 		number: "05",
-		title: "Youth & Emerging Leaders Development",
+		title: "Enhance Governance Capacity",
 		description:
-			"Create structured pathways for young professionals to contribute meaningfully, including mentorship, internship, and leadership pipeline programmes.",
+			"Enhance governance capacity of members through training, workshops, and conferences that build leadership and technical skills.",
 	},
 	{
 		number: "06",
-		title: "Technology & Digital Transformation",
+		title: "Align with International Institutions",
 		description:
-			"Modernize the association's operations through digital platforms for communication, member management, and transparent governance processes.",
+			"Align the forum with international governance and leadership institutions, expanding the network's global relevance and influence.",
+	},
+	{
+		number: "07",
+		title: "Expand to 20+ Countries",
+		description:
+			"Increase membership by establishing branches in at least 20 more countries, building a truly global network of NDC professionals.",
+	},
+	{
+		number: "08",
+		title: "Promote Gender Equity & Inclusion",
+		description:
+			"Promote gender equity, diversity, and inclusion in all forum activities, ensuring every voice is heard and represented.",
+	},
+	{
+		number: "09",
+		title: "Secure Permanent ProForum Office",
+		description:
+			"Work to get a permanent office for ProForum to ensure all functional departments get a functional, well-resourced workspace.",
+	},
+	{
+		number: "10",
+		title: "Align Departments with Government & Party",
+		description:
+			"Align all functional departments to the office of the government and the Party as a whole for coordinated impact.",
+	},
+	{
+		number: "11",
+		title: "Support NDC Electoral Campaigns",
+		description:
+			"Support NDC electoral campaigns by providing manpower, funding, and strategic professional expertise to secure victories.",
+	},
+];
+
+/* ─────────────────────────────────────────────
+   NDC PARTY ROLES DATA
+   ───────────────────────────────────────────── */
+const PARTY_ROLES = [
+	{
+		category: "Tema West Constituency",
+		roles: [
+			"Elder, St James E branch, Lashibi",
+			"Chairman, Finance Committee (2020 elections)",
+			"Parliamentary Candidate Aspirant (2024 NDC Primaries)",
+		],
+	},
+	{
+		category: "Regional & National",
+		roles: [
+			"Member, Regional Reorganization Committee (pre-2024 elections)",
+			"Member, GAR Eastern Corridor for JDM (2024 elections)",
+			"Member, Presidential Campaign Secretariat led by Prof Joshua Alabi (2024)",
+		],
+	},
+	{
+		category: "NDC Professional Forum",
+		roles: [
+			"Executive Member, GAR ProForum Chapter",
+			"Chairman, Finance, Economic & Social Development Committee",
+			"Member, Constituency Committee Connect Programme (GAR ProForum)",
+		],
+	},
+];
+
+/* ─────────────────────────────────────────────
+   CONTRIBUTIONS DATA
+   ───────────────────────────────────────────── */
+const CONTRIBUTIONS = [
+	{
+		icon: (
+			<svg
+				className="w-6 h-6"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+				strokeWidth={1.5}
+			>
+				<path
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+				/>
+			</svg>
+		),
+		title: "Financial Stewardship",
+		description:
+			"As Chairman of the Finance Committee, Tema West Constituency (2020 elections), he played a key role in mobilizing resources for the party's electoral efforts.",
+	},
+	{
+		icon: (
+			<svg
+				className="w-6 h-6"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+				strokeWidth={1.5}
+			>
+				<path
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"
+				/>
+			</svg>
+		),
+		title: "Policy Advocacy",
+		description:
+			"A strong proponent of the 24-Hour Economy Policy, he has helped shape the NDC's economic agenda through evidence-based policy development.",
+	},
+	{
+		icon: (
+			<svg
+				className="w-6 h-6"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+				strokeWidth={1.5}
+			>
+				<path
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5"
+				/>
+			</svg>
+		),
+		title: "Campaign Engagement",
+		description:
+			"As Member of the Presidential Campaign Secretariat (2024 elections), he contributed to strategizing for John Dramani Mahama's successful campaign.",
+	},
+	{
+		icon: (
+			<svg
+				className="w-6 h-6"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+				strokeWidth={1.5}
+			>
+				<path
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+				/>
+			</svg>
+		),
+		title: "Professional Forum Leadership",
+		description:
+			"As Chairman of Finance, Economic & Social Development Committee (GAR ProForum), he has mobilised professionals to support NDC's vision.",
+	},
+];
+
+/* ─────────────────────────────────────────────
+   THINK TANK PILLARS
+   ───────────────────────────────────────────── */
+const THINK_TANK_PILLARS = [
+	{
+		title: "Policy Research & Analysis",
+		description:
+			"Leverage professionals' expertise to generate impactful policy papers and recommendations.",
+	},
+	{
+		title: "Expert Engagement",
+		description:
+			"Foster collaboration among professionals, policymakers, and stakeholders for inclusive decision-making.",
+	},
+	{
+		title: "Capacity Building",
+		description:
+			"Enhance members' skills in policy analysis, advocacy, and leadership.",
+	},
+	{
+		title: "Strategic Partnerships",
+		description:
+			"Collaborate with think tanks, academia, and international organizations to amplify impact.",
 	},
 ];
 
@@ -143,7 +316,7 @@ const WHY_ME = [
 		),
 		title: "Global Network",
 		description:
-			"Access to a vast network of venture capitalists and international investors ready to fund viable projects — bringing real economic opportunities.",
+			"Access to a vast network of venture capitalists and international investors ready to fund viable projects — bringing real economic opportunities to ProForum members.",
 	},
 	{
 		icon: (
@@ -163,7 +336,7 @@ const WHY_ME = [
 		),
 		title: "Proven Leadership",
 		description:
-			"Executive-level experience at top financial institutions — Zenith Bank, OmniBank, Old Mutual — demonstrates the ability to lead, deliver, and transform.",
+			"Executive-level experience at Zenith Bank, OmniBank, Old Mutual, and PwC — plus active NDC campaign roles from constituency to presidential level.",
 	},
 	{
 		icon: (
@@ -183,7 +356,7 @@ const WHY_ME = [
 		),
 		title: "Policy Expertise",
 		description:
-			"Deep understanding of monetary policy, taxation, financial regulation, and their impact on citizens — ensuring informed and effective governance.",
+			"Deep understanding of monetary policy, taxation, financial regulation, and the 24-Hour Economy Policy — ensuring informed and effective governance.",
 	},
 ];
 
@@ -219,7 +392,10 @@ export default function Home() {
 			<HeroSection />
 			<StatsBar />
 			<AboutSection />
-			<PoliciesSection />
+			<PartyRolesSection />
+			<AgendaSection />
+			<ThinkTankSection />
+			<YouthSection />
 			<TrackRecordSection />
 			<WhyMeSection />
 			<GallerySection />
@@ -253,22 +429,21 @@ function Navbar() {
 				{/* Logo */}
 				<a href="#" className="font-serif font-bold text-xl tracking-tight">
 					<span className="text-neutral-900">nene</span>
-					<span className="text-[#b8860b]"> . </span>
-					<span className="text-gradient">adams</span>
+					<span className="text-red-600">.</span>
 				</a>
 
 				{/* Desktop links */}
-				{/* <div className="flex items-center gap-8">
+				<div className="hidden md:flex items-center gap-8">
 					{NAV_LINKS.map((link) => (
 						<a
 							key={link.href}
 							href={link.href}
-							className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 hover:text-neutral-900 transition-colors"
+							className="text-[13px] font-medium tracking-wide uppercase text-neutral-500 hover:text-red-600 transition-colors"
 						>
 							{link.label}
 						</a>
 					))}
-				</div> */}
+				</div>
 
 				{/* Mobile hamburger */}
 				<button
@@ -299,7 +474,7 @@ function Navbar() {
 			{/* Mobile menu */}
 			<div
 				className={`md:hidden overflow-hidden transition-all duration-400 ${
-					mobileOpen ? "max-h-96 border-b border-neutral-100" : "max-h-0"
+					mobileOpen ? "max-h-[500px] border-b border-neutral-100" : "max-h-0"
 				} bg-white/95 backdrop-blur-md`}
 			>
 				<div className="px-6 py-4 flex flex-col gap-3">
@@ -308,7 +483,7 @@ function Navbar() {
 							key={link.href}
 							href={link.href}
 							onClick={() => setMobileOpen(false)}
-							className="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors py-1"
+							className="text-sm font-medium text-neutral-600 hover:text-red-600 transition-colors py-1"
 						>
 							{link.label}
 						</a>
@@ -329,25 +504,28 @@ function HeroSection() {
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
 					{/* Left: Text */}
 					<div className="animate-slide-up order-2 lg:order-1">
-						<p className="text-[13px] font-medium tracking-[0.2em] uppercase text- mb-6">
-							Candidate for Vice Chairman
+						<p className="text-[13px] font-medium tracking-[0.2em] uppercase text-red-600 mb-6">
+							Global Vice President Candidate, NDC Professional Forum
 						</p>
 						<h1 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] font-bold tracking-tight mb-6">
 							Dr. Nene Adams
 							<br />
-							<span className="text-neutral-400">Asafotei</span>
+							<span className="text-primary">Asafotei</span>
 						</h1>
-						<p className="text-lg md:text-xl text-neutral-500 leading-relaxed max-w-lg mb-10 font-light">
-							Financial Economist &amp; Public Policy Advocate.
+						<p className="text-lg md:text-xl text-neutral-500 leading-relaxed max-w-lg mb-4 font-light">
+							Transformational Leader. Economic Visionary.
 							<br />
-							Two decades of leadership. A vision for transformation.
+							Strategic Thinker &amp; Planner.
+						</p>
+						<p className="text-sm text-red-600/80 font-medium tracking-wide mb-10">
+							Empowering Today, Transforming Tomorrow.
 						</p>
 						<div className="flex flex-wrap items-center gap-4">
 							<a
-								href="#policies"
-								className="inline-flex items-center gap-2 bg-neutral-900 text-white px-7 py-3.5 text-sm font-medium tracking-wide rounded-full hover:bg-neutral-800 transition-colors max-md:w-full max-md:justify-center"
+								href="#agenda"
+								className="inline-flex items-center gap-2 bg-red-600 text-white px-7 py-3.5 text-sm font-medium tracking-wide rounded-full hover:bg-red-700 transition-colors max-md:w-full max-md:justify-center"
 							>
-								View Policies
+								View Agenda
 								<svg
 									className="w-4 h-4"
 									fill="none"
@@ -364,30 +542,29 @@ function HeroSection() {
 							</a>
 							<a
 								href="#about"
-								className="inline-flex items-center gap-2 border border-neutral-300 text-neutral-700 px-7 py-3.5 text-sm font-medium tracking-wide rounded-full hover:border-neutral-900 hover:text-neutral-900 transition-colors max-md:w-full max-md:justify-center"
+								className="inline-flex items-center gap-2 border border-neutral-300 text-neutral-700 px-7 py-3.5 text-sm font-medium tracking-wide rounded-full hover:border-red-600 hover:text-red-600 transition-colors max-md:w-full max-md:justify-center"
 							>
 								Learn More
 							</a>
 						</div>
 					</div>
 
-					{/* Right: Portrait placeholder */}
+					{/* Right: Portrait */}
 					<div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-fade delay-300">
 						<div className="relative">
 							<div className="w-72 h-[420px] sm:w-80 sm:h-[460px] lg:w-[380px] lg:h-[520px] bg-neutral-100 rounded-[2rem] overflow-hidden relative">
-								{/* Placeholder for portrait */}
 								<div className="absolute inset-0 flex flex-col items-center justify-center text-neutral-400">
 									<Image
 										src="/images/nene.png"
-										alt="Nene Adams Asafotei"
+										alt="Dr. Nene Adams Asafotei"
 										width={350}
 										height={500}
 									/>
 								</div>
 							</div>
 							{/* Decorative accent */}
-							<div className="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-[#b8860b]/20 rounded-[1rem] -z-10" />
-							<div className="absolute -top-4 -left-4 w-16 h-16 bg-[#b8860b]/5 rounded-[1rem] -z-10" />
+							<div className="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-red-600/20 rounded-[1rem] -z-10" />
+							<div className="absolute -top-4 -left-4 w-16 h-16 bg-red-600/5 rounded-[1rem] -z-10" />
 						</div>
 					</div>
 				</div>
@@ -399,7 +576,7 @@ function HeroSection() {
 					Scroll
 				</span>
 				<div className="w-[1px] h-8 bg-neutral-300 relative overflow-hidden">
-					<div className="w-full h-3 bg-neutral-900 absolute animate-[scroll-line_2s_ease-in-out_infinite]" />
+					<div className="w-full h-3 bg-red-600 absolute animate-[scroll-line_2s_ease-in-out_infinite]" />
 				</div>
 			</div>
 
@@ -458,7 +635,7 @@ function AboutSection() {
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
 					{/* Label */}
 					<div className="lg:col-span-4">
-						<p className="text-[11px] tracking-[0.3em] uppercase text-[#b8860b] font-medium mb-3">
+						<p className="text-[11px] tracking-[0.3em] uppercase text-red-600 font-medium mb-3">
 							About
 						</p>
 						<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight">
@@ -487,11 +664,10 @@ function AboutSection() {
 							to contribute to policy discourse.
 						</p>
 						<p className="text-neutral-600 leading-relaxed text-base md:text-lg">
-							His research interests include poverty alleviation and
-							microfinancing for SMEs, pension fund administration, investment
-							banking and private wealth management, monetary and fiscal policy
-							formulation in developing economies, and the role of electronic
-							money in financial intermediation.
+							A dedicated NDC member with roles spanning constituency to
+							national levels, Dr. Asafotei is a committed leader driving
+							NDC&apos;s growth and policies through expertise, integrity, and
+							unwavering service.
 						</p>
 
 						{/* Education highlights */}
@@ -510,7 +686,7 @@ function AboutSection() {
 									school: "University of Leicester, UK",
 								},
 							].map((edu, i) => (
-								<div key={i} className="border-t border-neutral-200 pt-4">
+								<div key={i} className="border-t border-red-600/20 pt-4">
 									<div className="font-semibold text-sm text-neutral-900">
 										{edu.degree}
 									</div>
@@ -528,50 +704,305 @@ function AboutSection() {
 }
 
 /* ─────────────────────────────────────────────
-   POLICIES SECTION
+   NDC PARTY ROLES SECTION
    ───────────────────────────────────────────── */
-function PoliciesSection() {
+function PartyRolesSection() {
 	const ref = useReveal();
 
 	return (
 		<section
-			id="policies"
+			id="party-roles"
+			className="py-24 md:py-32 bg-neutral-50"
+			ref={ref}
+		>
+			<div className="max-w-6xl mx-auto px-6 reveal">
+				<div className="mb-16 max-w-2xl">
+					<p className="text-[11px] tracking-[0.3em] uppercase text-red-600 font-medium mb-3">
+						NDC Party Roles
+					</p>
+					<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
+						Committed at every level
+						<br />
+						of the party.
+					</h2>
+					<p className="text-neutral-500 text-base md:text-lg leading-relaxed">
+						From constituency grassroots to national campaign strategy — a track
+						record of dedicated party service.
+					</p>
+				</div>
+
+				<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+					{PARTY_ROLES.map((group, i) => (
+						<div
+							key={i}
+							className="bg-white p-8 border border-neutral-100 hover:border-red-600/20 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+						>
+							<h3 className="font-semibold text-lg mb-5 text-neutral-900">
+								{group.category}
+							</h3>
+							<ul className="space-y-3">
+								{group.roles.map((role, j) => (
+									<li key={j} className="flex items-start gap-3">
+										<span className="w-1.5 h-1.5 rounded-full bg-red-600 mt-2 shrink-0" />
+										<span className="text-sm text-neutral-600 leading-relaxed">
+											{role}
+										</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+
+				{/* Contributions */}
+				<div className="mt-20">
+					<h3 className="font-serif text-2xl md:text-3xl font-bold tracking-tight mb-10">
+						Contributions &amp; Initiatives
+					</h3>
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+						{CONTRIBUTIONS.map((item, i) => (
+							<div
+								key={i}
+								className="bg-white p-8 border border-neutral-100 hover:border-red-600/20 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+							>
+								<div className="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center mb-4">
+									{item.icon}
+								</div>
+								<h4 className="font-semibold text-base mb-2">{item.title}</h4>
+								<p className="text-sm text-neutral-500 leading-relaxed">
+									{item.description}
+								</p>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+}
+
+/* ─────────────────────────────────────────────
+   TRANSFORMATIONAL AGENDA SECTION
+   ───────────────────────────────────────────── */
+function AgendaSection() {
+	const ref = useReveal();
+
+	return (
+		<section
+			id="agenda"
 			className="py-24 md:py-32 bg-neutral-950 text-white"
 			ref={ref}
 		>
 			<div className="max-w-6xl mx-auto px-6 reveal">
 				<div className="mb-16 max-w-2xl">
-					<p className="text-[11px] tracking-[0.3em] uppercase text-[#b8860b] font-medium mb-3">
-						Policies
+					<p className="text-[11px] tracking-[0.3em] uppercase text-red-500 font-medium mb-3">
+						Transformational Agenda
 					</p>
 					<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
 						A clear agenda for
 						<br />
-						meaningful change.
+						ProForum&apos;s transformation.
 					</h2>
 					<p className="text-neutral-400 text-base md:text-lg leading-relaxed">
-						Six strategic pillars designed to strengthen the association,
-						empower its members, and drive sustainable progress.
+						Eleven strategic pillars designed to restructure, empower, and
+						globalise the NDC Professional Forum.
 					</p>
 				</div>
 
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-800 rounded-2xl overflow-hidden">
-					{POLICIES.map((policy) => (
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-neutral-800 overflow-hidden">
+					{AGENDA_ITEMS.map((item) => (
 						<div
-							key={policy.number}
+							key={item.number}
 							className="bg-neutral-950 p-8 md:p-10 group hover:bg-neutral-900 transition-colors duration-300"
 						>
-							<span className="text-[11px] font-mono tracking-wider text-[#b8860b]">
-								{policy.number}
+							<span className="text-[11px] font-mono tracking-wider text-red-500">
+								{item.number}
 							</span>
-							<h3 className="font-semibold text-lg mt-3 mb-3 leading-snug group-hover:text-[#b8860b] transition-colors duration-300">
-								{policy.title}
+							<h3 className="font-semibold text-lg mt-3 mb-3 leading-snug group-hover:text-red-400 transition-colors duration-300">
+								{item.title}
 							</h3>
 							<p className="text-sm text-neutral-500 leading-relaxed">
-								{policy.description}
+								{item.description}
 							</p>
 						</div>
 					))}
+				</div>
+			</div>
+		</section>
+	);
+}
+
+/* ─────────────────────────────────────────────
+   THINK TANK SECTION
+   ───────────────────────────────────────────── */
+function ThinkTankSection() {
+	const ref = useReveal();
+
+	return (
+		<section id="think-tank" className="py-24 md:py-32" ref={ref}>
+			<div className="max-w-6xl mx-auto px-6 reveal">
+				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+					{/* Left */}
+					<div className="lg:col-span-5">
+						<p className="text-[11px] tracking-[0.3em] uppercase text-red-600 font-medium mb-3">
+							The Vision
+						</p>
+						<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-6">
+							Transforming ProForum into a Policy Think Tank
+						</h2>
+						<p className="text-neutral-500 text-base md:text-lg leading-relaxed mb-8">
+							The NDC Professionals Forum, a vibrant network of experts across
+							various fields, is poised for transformation under Dr.
+							Asafotei&apos;s leadership as Global Vice President — evolving
+							into a premier policy think tank driving NDC&apos;s agenda with
+							evidence-based insights.
+						</p>
+
+						{/* Goals */}
+						<div className="space-y-4">
+							<h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-900">
+								Goals
+							</h3>
+							{[
+								"Inform NDC's policy decisions with expert insights",
+								"Enhance the forum's influence in Ghana's policy landscape",
+								"Empower professionals to drive national development",
+							].map((goal, i) => (
+								<div key={i} className="flex items-start gap-3">
+									<svg
+										className="w-5 h-5 text-red-600 mt-0.5 shrink-0"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										strokeWidth={2}
+									>
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											d="m4.5 12.75 6 6 9-13.5"
+										/>
+									</svg>
+									<span className="text-sm text-neutral-600 leading-relaxed">
+										{goal}
+									</span>
+								</div>
+							))}
+						</div>
+					</div>
+
+					{/* Right: Pillars */}
+					<div className="lg:col-span-7">
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+							{THINK_TANK_PILLARS.map((pillar, i) => (
+								<div
+									key={i}
+									className="bg-neutral-50 p-8 border border-neutral-100 hover:border-red-600/20 transition-all duration-300"
+								>
+									<div className="w-10 h-10 rounded-lg bg-red-600/10 text-red-600 flex items-center justify-center mb-4 font-serif font-bold text-lg">
+										{String(i + 1).padStart(2, "0")}
+									</div>
+									<h3 className="font-semibold text-base mb-2">
+										{pillar.title}
+									</h3>
+									<p className="text-sm text-neutral-500 leading-relaxed">
+										{pillar.description}
+									</p>
+								</div>
+							))}
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+}
+
+/* ─────────────────────────────────────────────
+   YOUTH SECTION
+   ───────────────────────────────────────────── */
+function YouthSection() {
+	const ref = useReveal();
+
+	return (
+		<section
+			id="youth"
+			className="py-24 md:py-32 bg-red-900 text-white"
+			ref={ref}
+		>
+			<div className="max-w-6xl mx-auto px-6 reveal">
+				<div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+					{/* Left: Image */}
+					<div className="relative">
+						<div className="aspect-[4/3] bg-red-700/30 overflow-hidden relative">
+							<Image
+								src="/images/community-work.jpeg"
+								alt="Youth engagement and empowerment"
+								fill
+								className="object-cover"
+							/>
+							<div className="absolute inset-0 bg-gradient-to-t from-red-900/40 to-transparent" />
+						</div>
+						{/* Decorative */}
+						<div className="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-white/20 rounded-[1rem] -z-10" />
+					</div>
+
+					{/* Right: Content */}
+					<div>
+						<p className="text-[11px] tracking-[0.3em] uppercase text-red-200 font-medium mb-3">
+							Youth &amp; Emerging Leaders
+						</p>
+						<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-6">
+							Investing in the next
+							<br />
+							generation of leaders.
+						</h2>
+						<p className="text-red-100/90 text-base md:text-lg leading-relaxed mb-8">
+							Young professionals are the future of the NDC and Ghana. Dr.
+							Asafotei is committed to creating structured pathways for emerging
+							leaders to contribute meaningfully and rise through the ranks.
+						</p>
+
+						<div className="space-y-5">
+							{[
+								{
+									title: "Mentorship Programmes",
+									description:
+										"Pairing young professionals with experienced leaders for career guidance and political development.",
+								},
+								{
+									title: "Skills Training",
+									description:
+										"Workshops in policy analysis, financial literacy, leadership, and digital skills to build capacity.",
+								},
+								{
+									title: "Leadership Pipeline",
+									description:
+										"Structured internship and leadership programmes ensuring youth have a clear path to influence.",
+								},
+								{
+									title: "Global Exposure",
+									description:
+										"Connecting young members with international governance institutions and professional networks.",
+								},
+							].map((item, i) => (
+								<div key={i} className="flex items-start gap-4">
+									<div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+										<span className="text-xs font-bold text-white">
+											{String(i + 1).padStart(2, "0")}
+										</span>
+									</div>
+									<div>
+										<h3 className="font-semibold text-base mb-1">
+											{item.title}
+										</h3>
+										<p className="text-sm text-red-100/70 leading-relaxed">
+											{item.description}
+										</p>
+									</div>
+								</div>
+							))}
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -588,7 +1019,7 @@ function TrackRecordSection() {
 		<section id="track-record" className="py-24 md:py-32" ref={ref}>
 			<div className="max-w-6xl mx-auto px-6 reveal">
 				<div className="mb-16 max-w-2xl">
-					<p className="text-[11px] tracking-[0.3em] uppercase text-[#b8860b] font-medium mb-3">
+					<p className="text-[11px] tracking-[0.3em] uppercase text-red-600 font-medium mb-3">
 						Track Record
 					</p>
 					<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
@@ -609,7 +1040,7 @@ function TrackRecordSection() {
 							className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 border-b border-neutral-100 group hover:bg-neutral-50 transition-colors px-2 md:px-4 -mx-2 md:-mx-4 rounded-lg"
 						>
 							<div className="md:col-span-3">
-								<span className="text-[11px] tracking-[0.2em] uppercase text-[#b8860b] font-semibold">
+								<span className="text-[11px] tracking-[0.2em] uppercase text-red-600 font-semibold">
 									{item.year}
 								</span>
 							</div>
@@ -641,7 +1072,7 @@ function WhyMeSection() {
 		<section id="why-me" className="py-24 md:py-32 bg-neutral-50" ref={ref}>
 			<div className="max-w-6xl mx-auto px-6 reveal">
 				<div className="text-center mb-16 max-w-2xl mx-auto">
-					<p className="text-[11px] tracking-[0.3em] uppercase text-[#b8860b] font-medium mb-3">
+					<p className="text-[11px] tracking-[0.3em] uppercase text-red-600 font-medium mb-3">
 						Why Me
 					</p>
 					<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
@@ -651,8 +1082,8 @@ function WhyMeSection() {
 					</h2>
 					<p className="text-neutral-500 text-base md:text-lg leading-relaxed">
 						Combining academic rigour, global networks, executive experience,
-						and policy expertise to deliver the leadership this association
-						deserves.
+						and policy expertise to deliver the transformational leadership
+						ProForum deserves.
 					</p>
 				</div>
 
@@ -660,9 +1091,9 @@ function WhyMeSection() {
 					{WHY_ME.map((item, i) => (
 						<div
 							key={i}
-							className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-100 hover:border-neutral-200 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+							className="bg-white p-8 md:p-10 border border-neutral-100 hover:border-red-600/20 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
 						>
-							<div className="w-12 h-12 rounded-xl bg-neutral-900 text-white flex items-center justify-center mb-5">
+							<div className="w-12 h-12 rounded-xl bg-red-600 text-white flex items-center justify-center mb-5">
 								{item.icon}
 							</div>
 							<h3 className="font-semibold text-lg mb-3">{item.title}</h3>
@@ -687,7 +1118,7 @@ function GallerySection() {
 		<section id="gallery" className="py-24 md:py-32" ref={ref}>
 			<div className="max-w-6xl mx-auto px-6 reveal">
 				<div className="mb-16 max-w-2xl">
-					<p className="text-[11px] tracking-[0.3em] uppercase text-[#b8860b] font-medium mb-3">
+					<p className="text-[11px] tracking-[0.3em] uppercase text-red-600 font-medium mb-3">
 						Gallery
 					</p>
 					<h2 className="font-serif text-3xl md:text-4xl font-bold tracking-tight leading-tight">
@@ -703,25 +1134,40 @@ function GallerySection() {
 							key={item.id}
 							className={`${item.aspect} bg-neutral-100 rounded-xl overflow-hidden relative group cursor-pointer`}
 						>
-							{/* Placeholder */}
+							{/* Image or placeholder */}
 							<div className="absolute inset-0 flex flex-col items-center justify-center text-neutral-400">
 								{item.image ?
 									<Image
 										src={item.image}
-										// width={400}
-										// height={500}
 										fill
 										alt={item.caption}
 										className="object-cover object-left"
 									/>
 								:	null}
-								<span className="text-[10px] tracking-wider uppercase mt-2 opacity-30">
-									Photo
-								</span>
+								{!item.image && (
+									<>
+										<svg
+											className="w-10 h-10 opacity-20"
+											fill="none"
+											viewBox="0 0 24 24"
+											stroke="currentColor"
+											strokeWidth={1}
+										>
+											<path
+												strokeLinecap="round"
+												strokeLinejoin="round"
+												d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z"
+											/>
+										</svg>
+										<span className="text-[10px] tracking-wider uppercase mt-2 opacity-30">
+											Photo
+										</span>
+									</>
+								)}
 							</div>
 
 							{/* Hover overlay */}
-							<div className="absolute inset-0 bg-neutral-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+							<div className="absolute inset-0 bg-red-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
 								<span className="text-white text-sm font-medium">
 									{item.caption}
 								</span>
@@ -743,23 +1189,24 @@ function Footer() {
 			{/* CTA Section */}
 			<div className="border-b border-neutral-800">
 				<div className="max-w-6xl mx-auto px-6 py-20 md:py-28 text-center">
-					<p className="text-[11px] tracking-[0.3em] uppercase text-[#b8860b] font-medium mb-4">
+					<p className="text-[11px] tracking-[0.3em] uppercase text-red-500 font-medium mb-4">
 						Support the Vision
 					</p>
 					<h2 className="font-serif text-3xl md:text-5xl font-bold tracking-tight mb-6 max-w-2xl mx-auto leading-tight">
-						Together, we build a stronger association.
+						Re-energizing ProForum for a stronger tomorrow.
 					</h2>
 					<p className="text-neutral-400 text-base md:text-lg max-w-xl mx-auto mb-10">
-						Dr. Nene Adams Asafotei is ready to serve. Join the movement for
-						transparent, competent, and visionary leadership.
+						Dr. Nene Adams Asafotei brings expert-driven economic revival to
+						drive growth, create jobs, and empower professionals. He&apos;s got
+						the vision, the track record, and the impact.
 					</p>
 					<a
 						href="https://wa.me/+233557437276?text=Hello%20Dr.%20Nene%20Adams%20Asafotei%2C%20I%20would%20like%20to%20connect%20regarding%20your%20campaign."
 						target="_blank"
 						rel="noopener noreferrer"
-						className="inline-flex items-center gap-2 bg-[#b8860b] text-white px-8 py-4 text-sm font-medium tracking-wide rounded-full hover:bg-[#a0750a] transition-colors"
+						className="inline-flex items-center gap-2 bg-red-600 text-white px-8 py-4 text-sm font-medium tracking-wide rounded-full hover:bg-red-700 transition-colors"
 					>
-						Let's Chat
+						Let&apos;s Chat
 						<svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
 							<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
 						</svg>
@@ -772,10 +1219,10 @@ function Footer() {
 				<div className="flex flex-col md:flex-row items-center justify-between gap-6">
 					<div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
 						<a href="#" className="font-serif font-bold text-lg">
-							nene<span className="text-[#b8860b]">.</span>
+							nene<span className="text-red-500">.</span>
 						</a>
 						<span className="text-xs text-neutral-500">
-							Dr. Nene Adams Asafotei — Vice Chairman Campaign
+							Dr. Nene Adams Asafotei — Global Vice President Campaign
 						</span>
 					</div>
 
@@ -787,10 +1234,10 @@ function Footer() {
 							About
 						</a>
 						<a
-							href="#policies"
+							href="#agenda"
 							className="text-xs text-neutral-500 hover:text-white transition-colors"
 						>
-							Policies
+							Agenda
 						</a>
 						<a
 							href="#track-record"
@@ -804,9 +1251,11 @@ function Footer() {
 				<div className="border-t border-neutral-800 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
 					<p className="text-[11px] text-neutral-600">
 						&copy; {new Date().getFullYear()} All rights reserved. Campaign for
-						Vice Chairman.
+						Global Vice President — NDC Professional Forum.
 					</p>
-					<p className="text-[11px] text-neutral-600">Built with purpose.</p>
+					<p className="text-[11px] text-neutral-600">
+						Empowering Today, Transforming Tomorrow.
+					</p>
 				</div>
 			</div>
 		</footer>
