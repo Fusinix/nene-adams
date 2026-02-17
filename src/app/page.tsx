@@ -398,7 +398,7 @@ export default function Home() {
 			<YouthSection />
 			<TrackRecordSection />
 			<WhyMeSection />
-			<GallerySection />
+			{/* <GallerySection /> */}
 			<Footer />
 		</div>
 	);
@@ -553,12 +553,12 @@ function HeroSection() {
 					<div className="order-1 lg:order-2 flex justify-center lg:justify-end animate-fade delay-300">
 						<div className="relative">
 							<div className="w-72 h-[420px] sm:w-80 sm:h-[460px] lg:w-[380px] lg:h-[520px] bg-neutral-100 rounded-[2rem] overflow-hidden relative">
-								<div className="absolute inset-0 flex flex-col items-center justify-center text-neutral-400">
+								<div className="absolute inset-0 flex flex-col items-center justify-end text-neutral-400">
 									<Image
-										src="/images/nene.png"
+										src="/images/bg-rem-2.png"
 										alt="Dr. Nene Adams Asafotei"
 										width={350}
-										height={500}
+										height={600}
 									/>
 								</div>
 							</div>
